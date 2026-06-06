@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio AI - Build Stunning Portfolios with AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#3b82f6;
+    --secondary:#60a5fa;
+    --dark:#0f172a;
+    --dark2:#111827;
+    --light:#f8fafc;
+    --gray:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(15,23,42,.75);
+    backdrop-filter:blur(14px);
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:800;
+    color:var(--secondary);
+}
+
+.nav-btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:120px 8% 60px;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(59,130,246,.15);
+    color:#93c5fd;
+    border:1px solid rgba(59,130,246,.4);
+    padding:10px 18px;
+    border-radius:100px;
+    margin-bottom:25px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero-text span{
+    color:var(--secondary);
+}
+
+.hero-text p{
+    color:var(--gray);
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:35px;
+    max-width:650px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:1rem;
+}
+
+.secondary-btn{
+    background:transparent;
+    color:white;
+    border:1px solid rgba(255,255,255,.2);
+    padding:16px 30px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* PREVIEW CARD */
+
+.hero-preview{
+    flex:1;
+    min-width:320px;
+}
+
+.card{
+    background:linear-gradient(
+    145deg,
+    #1e293b,
+    #111827
+    );
+
+    padding:25px;
+    border-radius:24px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.3);
+}
+
+.mockup{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.mockup-header{
+    background:var(--primary);
+    text-align:center;
+    padding:35px;
+    color:black;
+}
+
+.mockup-body{
+    padding:30px;
+}
+
+.line{
+    height:12px;
+    background:#d1d5db;
+    border-radius:20px;
+    margin:12px 0;
+}
+
+.line.small{
+    width:60%;
+}
+
+.line.medium{
+    width:80%;
+}
+
+/* FEATURES */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:60px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.feature{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-10px);
+}
+
+.feature h3{
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+.feature p{
+    color:var(--gray);
+    line-height:1.7;
+}
+
+/* HOW IT WORKS */
+
+.steps{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.step{
+    text-align:center;
+    background:#1e293b;
+    padding:35px;
+    border-radius:20px;
+}
+
+.number{
+    width:60px;
+    height:60px;
+    margin:auto;
+    margin-bottom:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+    background:var(--primary);
+
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+    background:linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+    );
+
+    border-radius:30px;
+}
+
+.cta h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:var(--gray);
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* ANIMATION */
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all .8s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero{
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:2.8rem;
+}
+
+.hero-buttons{
+    justify-content:center;
+}
+
+.cta h2{
+    font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Portfolio AI</div>
+
+    <button class="nav-btn"
+    onclick="window.location.href='/form'">
+        Get Started
+    </button>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-text hidden">
+
+        <div class="badge">
+            🚀 AI Powered Portfolio Builder
+        </div>
+
+        <h1>
+            Create Professional
+            <span>Portfolios</span>
+            in Minutes
+        </h1>
+
+        <p>
+            Build stunning personal portfolios using AI.
+            Showcase your skills, projects, achievements and
+            experience with beautiful modern designs that
+            help you stand out.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn"
+            onclick="window.location.href='/form'">
+                Build My Portfolio
+            </button>
+
+            <button class="secondary-btn">
+                Learn More
+            </button>
+        </div>
+
+    </div>
+
+    <div class="hero-preview hidden">
+
+        <div class="card">
+
+            <div class="mockup">
+
+                <div class="mockup-header">
+                    <h2>John Doe</h2>
+                    <p>Full Stack Developer</p>
+                </div>
+
+                <div class="mockup-body">
+                    <div class="line medium"></div>
+                    <div class="line"></div>
+                    <div class="line small"></div>
+
+                    <br>
+
+                    <div class="line medium"></div>
+                    <div class="line"></div>
+                    <div class="line small"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title hidden">
+        Why Choose Portfolio AI?
+    </h2>
+
+    <div class="features-grid">
+
+        <div class="feature hidden">
+            <h3>AI Generated</h3>
+            <p>Create a complete portfolio instantly from your information.</p>
+        </div>
+
+        <div class="feature hidden">
+            <h3>Fully Editable</h3>
+            <p>Modify colors, content, sections and layouts anytime.</p>
+        </div>
+
+        <div class="feature hidden">
+            <h3>Professional Design</h3>
+            <p>Beautiful responsive templates optimized for recruiters.</p>
+        </div>
+
+        <div class="feature hidden">
+            <h3>One Click Export</h3>
+            <p>Publish and share your portfolio with the world.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title hidden">
+        How It Works
+    </h2>
+
+    <div class="steps">
+
+        <div class="step hidden">
+            <div class="number">1</div>
+            <h3>Enter Details</h3>
+            <p>Provide your information through a simple form.</p>
+        </div>
+
+        <div class="step hidden">
+            <div class="number">2</div>
+            <h3>AI Generates</h3>
+            <p>Our AI creates a professional portfolio automatically.</p>
+        </div>
+
+        <div class="step hidden">
+            <div class="number">3</div>
+            <h3>Customize</h3>
+            <p>Edit design, colors and content easily.</p>
+        </div>
+
+        <div class="step hidden">
+            <div class="number">4</div>
+            <h3>Publish</h3>
+            <p>Share your portfolio link with recruiters and clients.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <div class="cta hidden">
+
+        <h2>Ready To Build Your Portfolio?</h2>
+
+        <p>
+            Join students, developers, freelancers and professionals
+            creating impressive portfolios in minutes.
+        </p>
+
+        <button class="primary-btn"
+        onclick="window.location.href='/form'">
+            Get Started Now
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Portfolio AI. All Rights Reserved.
+</footer>
+
+<script>
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+
+    });
+
+});
+
+document.querySelectorAll('.hidden')
+.forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>
